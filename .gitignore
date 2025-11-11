@@ -1,0 +1,51 @@
+# =========================================
+# 🧠 FLASK EEG CAPSTONE PROJECT GITIGNORE
+# =========================================
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# IDE / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+users.db
+# Flask instance + SQLite DB
+instance/
+database.db
+
+# Environment variables
+.env
+
+# Auto-generated static files
+static/plots/
+static/uploads/
+static/predicted_output.csv
+
+# Models and ML artifacts (large)
+*.h5
+*.pkl
+*.npy
+*.npz
+*.joblib
+
+# Data files - keep only small demos
+*.csv
+!sample_eeg.csv
+!sample_svm.csv
+
+# Backup or temp files
+*.bak
+*.tmp
+*.swp

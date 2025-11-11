@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Mental State Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+
+<!-- 🌌 EEG Neural Glow Background -->
+<div class="waves" aria-hidden="true"></div>
+<div class="nodes" aria-hidden="true" id="nodes"></div>
+
+<script>
+  // 🧠 Floating Neural Nodes Animation
+  (function(){
+    const root = document.getElementById('nodes');
+    const count = 18;
+    const vw = () => window.innerWidth;
+    const vh = () => window.innerHeight;
+
+    function spawn(){
+      root.innerHTML = '';
+      for(let i=0;i<count;i++){
+        const d = document.createElement('span');
+        d.className = 'node';
+        const x = Math.random()*vw();
+        const y = Math.random()*vh();
+        const tx = (Math.random() * 240 - 120) + 'px';
+        const ty = (Math.random() * -220 - 60) + 'px';
+        const dur = (14 + Math.random()*10).toFixed(1) + 's';
+        d.style.left = x+'px';
+        d.style.top = y+'px';
+        d.style.setProperty('--tx', tx);
+        d.style.setProperty('--ty', ty);
+        d.style.setProperty('--dur', dur);
+        d.style.opacity = 0.65 + Math.random()*0.25;
+        d.style.width = d.style.height = (4 + Math.random()*6)+'px';
+        root.appendChild(d);
+      }
+    }
+
+    spawn();
+    window.addEventListener('resize', () => {
+      clearTimeout(window._rsT);
+      window._rsT = setTimeout(spawn, 150);
+    });
+  })();
+</script>
+
+<!-- 🧠 Login Container -->
+<div class="login-container">
+  <div class="login-left">
+    <h2>🧠 Mental State Portal</h2>
+    <p>Sign in to continue to your EEG & ML Dashboard</p>
+
+    <form class="login-form" method="POST" action="/login">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" placeholder="Enter your email" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" placeholder="Enter your password" required />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- Inline Sign Up -->
+    <div class="text-btn-row">
+      <p>Don’t have an account?</p>
+      <a href="/signup" class="link-btn">Sign Up</a>
+    </div>
+
+    <!-- Inline Forgot Password -->
+    <div class="text-btn-row">
+      <p>Forgot Password?</p>
+      <a href="/forgot_password" class="link-btn">Reset Now</a>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <h1>Welcome Back 👋</h1>
+    <p>Your mental state insights await you. Log in and explore!</p>
+  </div>
+</div>
+
+<!-- 🌙 Dark Mode Toggle -->
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+
+<script>
+  // ====== THEME INITIALIZATION ======
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const savedTheme = localStorage.getItem("theme");
+  const body = document.body;
+  const toggleBtn = document.querySelector('.theme-toggle');
+
+  // Apply saved or system theme
+  if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+    body.classList.add("dark");
+    toggleBtn.textContent = "☀️"; // light icon for dark mode
+  } else {
+    toggleBtn.textContent = "🌙";
+  }
+
+  // ====== THEME TOGGLE FUNCTION ======
+  function toggleTheme() {
+    const isDark = body.classList.toggle("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    toggleBtn.textContent = isDark ? "☀️" : "🌙";
+  }
+</script>
+
+</body>
+</html>

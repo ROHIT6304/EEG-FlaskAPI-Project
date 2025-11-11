@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<!-- 🌌 EEG Neural Glow Background -->
+<div class="waves" aria-hidden="true"></div>
+<div class="nodes" aria-hidden="true" id="nodes"></div>
+
+<script>
+  // 🧠 Floating Neural Nodes Animation
+  (function(){
+    const root = document.getElementById('nodes');
+    const count = 18;
+    const vw = () => window.innerWidth;
+    const vh = () => window.innerHeight;
+
+    function spawn(){
+      root.innerHTML = '';
+      for(let i=0;i<count;i++){
+        const d = document.createElement('span');
+        d.className = 'node';
+        const x = Math.random()*vw();
+        const y = Math.random()*vh();
+        const tx = (Math.random() * 240 - 120) + 'px';
+        const ty = (Math.random() * -220 - 60) + 'px';
+        const dur = (14 + Math.random()*10).toFixed(1) + 's';
+        d.style.left = x+'px';
+        d.style.top = y+'px';
+        d.style.setProperty('--tx', tx);
+        d.style.setProperty('--ty', ty);
+        d.style.setProperty('--dur', dur);
+        d.style.opacity = 0.65 + Math.random()*0.25;
+        d.style.width = d.style.height = (4 + Math.random()*6)+'px';
+        root.appendChild(d);
+      }
+    }
+
+    spawn();
+    window.addEventListener('resize', () => {
+      clearTimeout(window._rsT);
+      window._rsT = setTimeout(spawn, 150);
+    });
+  })();
+</script>
+
+
+<nav class="navbar">
+    <div class="logo">🧠 Mental State Portal</div>
+    <div class="nav-links">
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <form action="{{ url_for('delete_account') }}" method="POST"
+              onsubmit="return confirm('⚠️ Are you sure you want to permanently delete your account?');"
+              style="display:inline;">
+            <button type="submit" class="delete-btn">Delete Account</button>
+        </form>
+    </div>
+</nav>
+
+<div class="dashboard">
+    <h1>Welcome, {{ username }} 👋</h1>
+    <p>Select your model below to analyze EEG data.</p>
+
+    <div class="models-container">
+        <div class="model-card">
+            <h2>🧬 Deep Learning (EEGNet)</h2>
+            <form action="{{ url_for('predict_eeg') }}" method="POST" enctype="multipart/form-data" onsubmit="showSpinner()">
+                <input type="file" name="file_eeg" required>
+                <button type="submit">Predict</button>
+            </form>
+        </div>
+
+        <div class="model-card">
+            <h2>⚙️ Machine Learning (SVM)</h2>
+            <form action="{{ url_for('predict_ml') }}" method="POST" enctype="multipart/form-data" onsubmit="showSpinner()">
+                <input type="file" name="file_ml" required>
+                <button type="submit">Predict</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- 🌙 Dark Mode Toggle -->
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+
+<!-- 🔄 Loading Spinner Overlay -->
+<div class="spinner-overlay" id="spinner">
+  <div class="spinner"></div>
+  <p>Processing your data...</p>
+</div>
+
+<script>
+  function showSpinner() {
+    document.getElementById("spinner").style.display = "flex";
+  }
+
+  // 🌙 Dark Mode Handling
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if (prefersDark) document.body.classList.add("dark");
+
+  function toggleTheme() {
+    document.body.classList.toggle("dark");
+  }
+</script>
+
+</body>
+</html>
+
